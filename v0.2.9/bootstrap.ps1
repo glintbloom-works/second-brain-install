@@ -167,13 +167,14 @@ function Get-GitHubSlug {
 }
 
 # The ssh.exe of the Git that runs the clone, written for core.sshCommand
-# (run by sh: forward slashes, quoted). Never System32's OpenSSH.
+# (run by sh: forward slashes, single-quoted: Windows PowerShell 5.1 strips
+# double quotes inside a native argument). Never System32's OpenSSH.
 function Get-GitSshCommand {
     param([string] $GitPath)
     $dir = Split-Path -Parent $GitPath
     for ($i = 0; $i -lt 3 -and $dir; $i++) {
         $candidate = Join-Path $dir 'usr\bin\ssh.exe'
-        if (Test-Path -LiteralPath $candidate) { return '"' + $candidate.Replace('\', '/') + '"' }
+        if (Test-Path -LiteralPath $candidate) { return "'" + $candidate.Replace('\', '/') + "'" }
         $dir = Split-Path -Parent $dir
     }
     return 'ssh'
