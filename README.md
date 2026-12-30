@@ -2,18 +2,18 @@
 
 This repository holds only the bootstrap scripts of Second Brain, one folder per version. Second Brain itself lives in a private repository: the script asks whether you received a key file, or signs you in with the GitHub account you were invited with.
 
-## Install v0.2.12
+## Install v0.2.13
 
 **Windows (PowerShell, a standard account is enough):**
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/glintbloom-works/second-brain-install/main/v0.2.12/bootstrap.ps1)))"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/glintbloom-works/second-brain-install/main/v0.2.13/bootstrap.ps1)))"
 ```
 
 **macOS / Linux (Terminal):**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/glintbloom-works/second-brain-install/main/v0.2.12/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/glintbloom-works/second-brain-install/main/v0.2.13/bootstrap.sh | bash
 ```
 
 ## Two ways in, both read-only
